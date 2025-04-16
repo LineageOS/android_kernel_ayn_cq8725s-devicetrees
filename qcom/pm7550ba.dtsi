@@ -241,7 +241,7 @@
 
 			b_bcl_lvl0: b-bcl-lvl0 {
 				temperature = <1>;
-				hysteresis = <1>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 		};
@@ -267,7 +267,7 @@
 
 			b_bcl_lvl1: b-bcl-lvl1 {
 				temperature = <1>;
-				hysteresis = <1>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 		};
@@ -293,7 +293,7 @@
 
 			b_bcl_lvl2: b-bcl-lvl2 {
 				temperature = <1>;
-				hysteresis = <1>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 		};
