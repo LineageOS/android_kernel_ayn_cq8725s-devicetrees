@@ -1,5 +1,6 @@
 #include "../qcom/sun-qrd-sku1-v8.dtsi"
 #include "sunp-moorechip-joystick.dtsi"
+#include "sunp-moorechip-joystick-1000-range.dtsi"
 #include "sunp-moorechip-thermal.dtsi"
 #include "sunp-moorechip-rpmh.dtsi"
 
