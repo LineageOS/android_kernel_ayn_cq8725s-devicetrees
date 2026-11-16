@@ -1,0 +1,224 @@
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+
+#include "../qcom/kera-mtp.dtsi"
+#include "../qcom/kera_ufs2.dtsi"
+#include "../qcom/kera-pm7550ba.dtsi"
+#include "../qcom/wlan/kera-wcn7750.dtsi"
+#include "../qcom/bt/kera-wcn7750-bt.dtsi"
+
+#include "kerap-iot-moorechip-camera.dtsi"
+#include "kerap-iot-moorechip-joystick.dtsi"
+#include "kerap-iot-moorechip-thermal.dtsi"
+#include "kerap-iot-moorechip-rpmh.dtsi"
+
+&wcd_usbss {
+	status = "disabled";
+};
+
+&qupv3_se8_spi {
+	status = "disabled";
+};
+
+&usb0 {
+	/delete-property/ qcom,wcd_usbss;
+};
+
+&qupv3_se0_i2c {
+	status = "okay";
+};
+
+&qupv3_se0_i2c_sleep {
+	config {
+		output-low;
+	};
+};
+
+&qupv3_se6_i2c_scl_active {
+	mux {
+		pins = "gpio42";
+		function = "qup1_se6_l1_mira";
+	};
+
+	config {
+		pins = "gpio42";
+	};
+};
+
+&qupv3_se6_i2c_sleep {
+	mux {
+		pins = "gpio40", "gpio42";
+	};
+
+	config {
+		pins = "gpio40", "gpio42";
+	};
+};
+
+&tlmm {
+	pmx_sec_ts_active {
+		sec_ts_active: sec_ts_active {
+			mux {
+				pins = "gpio124", "gpio123";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio124", "gpio123";
+				drive-strength = <8>;
+				bias-pull-up;
+			};
+		};
+	};
+
+	pmx_sec_ts_reset_suspend {
+		sec_ts_reset_suspend: sec_ts_reset_suspend {
+			mux {
+				pins = "gpio124";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio124";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+	};
+
+	pmx_sec_ts_int_suspend {
+		sec_ts_int_suspend: sec_ts_int_suspend {
+			mux {
+				pins = "gpio123";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio123";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+	};
+
+	pmx_sec_ts_release {
+		sec_ts_release: sec_ts_release {
+			mux {
+				pins = "gpio124", "gpio123";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio124", "gpio123";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+	};
+
+	hall_int_gpio: hall-int-gpio {
+		mux {
+			pins = "gpio31";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio31";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
+
+	ics_haptic_pins: ics_haptic_pins {
+		ics_haptic_pinctrl_default: ics_haptic_pinctrl_default {
+			mux {
+				pins = "gpio68", "gpio125";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio68", "gpio125";
+				drive-strength = <2>;
+				bias-pull-up;
+				output-high;
+			};
+		};
+	};
+};
+
+&qupv3_se2_i2c {
+	clock-frequency = <400000>;
+	status = "okay";
+
+	haptic_hv@5a {
+		compatible = "awinic,haptic_hv";
+		reg = <0x5a>;
+		irq-gpio = <&tlmm 125 0>;
+		reset-gpio = <&tlmm 68 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ics_haptic_pinctrl_default>;
+		f0_pre = <2600>;
+		mode = /bits/ 8 <5>;
+		aw8692x_f0_cali_percent = /bits/ 8 <15>;
+		aw8692x_gain_bypass = /bits/ 8 <1>;
+		aw8692x_uvlo_vol_default = /bits/ 8 <0>;
+		aw8692x_cont_smart_loop = /bits/ 8 <0>;
+		aw8692x_cont_drv1_lvl = /bits/ 8 <0x7f>;
+		aw8692x_cont_lra_vrms = <1000>;
+		aw8692x_cont_brk_time = /bits/ 8 <0x08>;
+		aw8692x_cont_track_margin = /bits/ 8 <0x0f>;
+		aw8692x_cont_brk_gain = /bits/ 8 <0x08>;
+		aw8692x_cont_drv1_time = /bits/ 8 <0x04>;
+		aw8692x_cont_drv2_time = /bits/ 8 <0x14>;
+		aw8692x_duration_time = /bits/ 8 <20 30 60>;
+		aw8692x_d2s_gain = /bits/ 8 <0x04>;
+		aw8692x_trig_config = /bits/ 8 <0 0 0 1 0 2 0 0
+						 0 0 0 1 0 2 0 0
+						 0 0 0 1 0 2 0 0>;
+		aw8692x_bst_vol_default = <8000>;
+		aw8692x_is_enabled_track_en;
+	};
+};
+
+&pm7550ba_vib {
+	status = "disabled";
+};
+
+&soc {
+	codec_vdd_1v8: codec_vdd_1v8 {
+		compatible = "regulator-fixed";
+		regulator-name = "codec_vdd_1v8";
+		gpio = <&tlmm 163 GPIO_ACTIVE_HIGH>;
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		enable-active-high;
+	};
+
+	codec_vdd_3v3: codec_vdd_3v3 {
+		compatible = "regulator-fixed";
+		regulator-name = "codec_vdd_3v3";
+		gpio = <&tlmm 164 GPIO_ACTIVE_HIGH>;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		enable-active-high;
+	};
+
+	gpio_key {
+		pinctrl-0 = <&key_vol_up_default>, <&hall_int_gpio>;
+
+		hall_switch {
+			label = "hall_switch";
+			gpios = <&tlmm 31 GPIO_ACTIVE_LOW>;
+			linux,input-type = <EV_SW>;
+			linux,code = <SW_LID>;
+			gpio-key,wakeup;
+			debounce-interval = <200>;
+			linux,can-disable;
+		};
+	};
+
+	extcon_demo: extcon-demo {
+		compatible = "extcon_demo";
+		status = "okay";
+	};
+};
