@@ -17,6 +17,15 @@ sun-dtb-$(CONFIG_ARCH_SUN) += $(SUN_BOARDS) $(SUN_BASE_DTB) $(SUN_APQ_BASE_DTB)
 sun-overlays-dtb-$(CONFIG_ARCH_SUN) += $(SUN_BOARDS) $(SUN_BASE_DTB) $(SUN_APQ_BASE_DTB)
 dtb-y += $(sun-dtb-y)
 
+KERA_BASE_DTB += ../qcom/kerap-iot.dtb
+
+KERA_BOARDS += \
+	kerap-iot-retroid-pocket-duo-overlay.dtbo
+
+kera-dtb-$(CONFIG_ARCH_KERA) += $(KERA_BOARDS) $(KERA_BASE_DTB)
+kera-overlays-dtb-$(CONFIG_ARCH_KERA) += $(KERA_BOARDS) $(KERA_BASE_DTB)
+dtb-y += $(kera-dtb-y)
+
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)
 subdir-y        += audio ../qcom/bt ../qcom/data display ../qcom/dsp ../qcom/eSE ../qcom/eva fingerprint ../qcom/graphics ../qcom/mm ../qcom/mmrm ../qcom/synx ../qcom/video ../qcom/wlan
