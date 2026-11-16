@@ -1,0 +1,118 @@
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/clock/qcom,gcc-kera.h>
+#include <dt-bindings/interconnect/qcom,icc.h>
+#include <dt-bindings/interconnect/qcom,kera.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
+&aliases {
+	hsuart1 = &qupv3_se10_uart;
+};
+
+&soc {
+	joystick_vdd_reg: joystick_vdd_reg {
+		compatible = "regulator-fixed";
+		regulator-name = "joystick_vdd_reg";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		enable-active-high;
+		gpio = <&tlmm 56 GPIO_ACTIVE_HIGH>;
+	};
+
+	joystick_levelshifter_reg: joystick_levelshifter_reg {
+		compatible = "regulator-fixed";
+		regulator-name = "joystick_levelshifter_reg";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		enable-active-high;
+		gpio = <&tlmm 54 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+&tlmm {
+	qupv3_se10_uart_pins: qupv3_se10_uart_pins {
+		qupv3_se10_uart_txd_active: qupv3_se10_uart_txd_active {
+			mux {
+				pins = "gpio10";
+				function = "qup2_se2_l2";
+			};
+
+			config {
+				pins = "gpio10";
+				drive-strength = <2>;
+				bias-pull-up;
+				qcom,i2c_pull;
+			};
+		};
+
+		qupv3_se10_uart_rxd_active: qupv3_se10_uart_rxd_active {
+			mux {
+				pins = "gpio11";
+				function = "qup2_se2_l3";
+			};
+
+			config {
+				pins = "gpio11";
+				drive-strength = <2>;
+				bias-pull-up;
+				qcom,i2c_pull;
+			};
+		};
+
+		qupv3_se10_uart_sleep: qupv3_se10_uart_sleep {
+			mux {
+				pins = "gpio10", "gpio11";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio10", "gpio11";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+	};
+};
+
+&qupv3_2 {
+	qupv3_se10_uart: qcom,qup_uart@888000 {
+		compatible = "qcom,msm-geni-serial-hs";
+		reg = <0x888000 0x4000>;
+		reg-names = "se_phys";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		interrupts-extended = <&intc GIC_SPI 584 IRQ_TYPE_LEVEL_HIGH>,
+				<&tlmm 11 IRQ_TYPE_LEVEL_HIGH>;
+		clock-names = "se-clk";
+		clocks = <&gcc GCC_QUPV3_WRAP2_S2_CLK>;
+		interconnect-names = "qup-core", "qup-config", "qup-memory";
+		interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre2_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+		pinctrl-names = "default", "active", "sleep", "shutdown";
+		pinctrl-0 = <&qupv3_se10_uart_sleep>;
+		pinctrl-1 = <&qupv3_se10_uart_txd_active>,
+			<&qupv3_se10_uart_rxd_active>;
+		pinctrl-2 = <&qupv3_se10_uart_sleep>;
+		pinctrl-3 = <&qupv3_se10_uart_sleep>;
+		dma-names = "tx", "rx";
+		qcom,wakeup-byte = <0xfd>;
+		qcom,suspend-ignore-children;
+		qcom,auto-suspend-disable;
+		status = "disabled";
+	};
+};
+
+&qupv3_se10_uart {
+	status = "okay";
+
+	joystick: joystick {
+		status = "okay";
+		compatible = "moorechip,joystick";
+		vdd-supply = <&joystick_vdd_reg>;
+		levelshifter-supply = <&joystick_levelshifter_reg>;
+
+		moorechip,layout-nintendo;
+	};
+};
