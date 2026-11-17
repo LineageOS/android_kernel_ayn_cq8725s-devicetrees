@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f46566e_6580410e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 10067
+      },
+      "writtenOn": "2026-11-17T10:16:57Z",
+      "side": 1,
+      "message": "includes changes from https://review.lineageos.org/q/topic:pwm-fan-ramping, so we should probably wait for that to go in before merge",
+      "revId": "ce0f9352129ab7f3c7bdcfd99a8e327d99dffc53",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
