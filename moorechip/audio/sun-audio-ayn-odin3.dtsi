@@ -60,6 +60,7 @@
 				"wcd939x_codec", "swr-haptics";
 	qcom,wsa-max-devs = <0>;
 	qcom,sec-mi2s-gpios = <&fm_i2s1_gpios>;
+	qcom,sec-mi2s-rx-codecs = <&aw883xx_35>, <&aw883xx_34>;
 	qcom,msm-mbhc-usbc-audio-supported = <1>;
 	qcom,msm-mbhc-hphl-swh = <0>;
 	qcom,msm-mbhc-gnd-swh = <0>;
@@ -71,7 +72,7 @@
 &qupv3_se5_i2c {
 	status = "ok";
 
-	aw883xx_smartpa@34 {
+	aw883xx_34: aw883xx_smartpa@34 {
 		compatible = "awinic,aw883xx_smartpa";
 		reg = <0x34>;
 		reset-gpio = <&tlmm 128 0>;
@@ -84,7 +85,7 @@
 		status = "okay";
 	};
 
-	aw883xx_smartpa@35 {
+	aw883xx_35: aw883xx_smartpa@35 {
 		compatible = "awinic,aw883xx_smartpa";
 		reg = <0x35>;
 		reset-gpio = <&tlmm 126 0>;
