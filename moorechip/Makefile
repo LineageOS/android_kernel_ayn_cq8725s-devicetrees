@@ -20,7 +20,8 @@ dtb-y += $(sun-dtb-y)
 KERA_BASE_DTB += ../qcom/kerap-iot.dtb
 
 KERA_BOARDS += \
-	kerap-iot-retroid-pocket-duo-overlay.dtbo
+	kerap-iot-retroid-pocket-duo-overlay.dtbo \
+	kerap-iot-retroid-pocket-duo-lite-plus-overlay.dtbo
 
 kera-dtb-$(CONFIG_ARCH_KERA) += $(KERA_BOARDS) $(KERA_BASE_DTB)
 kera-overlays-dtb-$(CONFIG_ARCH_KERA) += $(KERA_BOARDS) $(KERA_BASE_DTB)
