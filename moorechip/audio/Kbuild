@@ -5,7 +5,8 @@ dtbo-$(CONFIG_ARCH_SUN) += ../../qcom/audio/sun-audio.dtbo \
 		sun-audio-ayn-odin3-portal.dtbo
 
 dtbo-$(CONFIG_ARCH_KERA) += ../../qcom/audio/kera-audio.dtbo \
-		kera-audio-retroid-pocket-duo.dtbo
+		kera-audio-retroid-pocket-duo.dtbo \
+		kera-audio-retroid-pocket-duo-lite-plus.dtbo
 
  always-y    := $(dtb-y) $(dtbo-y)
  subdir-y    := $(dts-dirs)
