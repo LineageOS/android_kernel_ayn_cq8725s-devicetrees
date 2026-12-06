@@ -11,7 +11,8 @@ SUN_BASE_DTB += ../qcom/sun.dtb ../qcom/sun-v2.dtb ../qcom/sun-tp.dtb ../qcom/su
 SUN_APQ_BASE_DTB += ../qcom/sunp.dtb ../qcom/sunp-v2.dtb ../qcom/sunp-tp.dtb ../qcom/sunp-tp-v2.dtb
 
 SUN_BOARDS += \
-	sunp-ayn-odin3-overlay.dtbo
+	sunp-ayn-odin3-overlay.dtbo \
+	sunp-ayn-odin3-portal-overlay.dtbo
 
 sun-dtb-$(CONFIG_ARCH_SUN) += $(SUN_BOARDS) $(SUN_BASE_DTB) $(SUN_APQ_BASE_DTB)
 sun-overlays-dtb-$(CONFIG_ARCH_SUN) += $(SUN_BOARDS) $(SUN_BASE_DTB) $(SUN_APQ_BASE_DTB)
