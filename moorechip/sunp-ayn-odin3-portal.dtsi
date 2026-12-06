@@ -1,0 +1,151 @@
+#include "../qcom/sun-qrd-sku1-v8.dtsi"
+#include "sunp-moorechip-joystick.dtsi"
+#include "sunp-moorechip-thermal.dtsi"
+#include "sunp-moorechip-rpmh.dtsi"
+
+&sdhc_2 {
+	cd-gpios = <&tlmm 55 GPIO_ACTIVE_LOW>;
+	cd-debounce-delay-ms = <3000>;
+	post-power-on-delay-ms = <200>;
+};
+
+&qupv3_se4_spi {
+	status = "disabled";
+};
+
+&pcie0 {
+	qcom,no-client-based-bw-voting;
+};
+
+&pmih010x_haptics {
+	qcom,vmax-mv = <1300>;
+	qcom,lra-period-us = <7692>;
+};
+
+&qupv3_se5_i2c {
+	status = "disabled";
+};
+
+&redriver {
+	status = "disabled";
+};
+
+&usb0 {
+	/delete-property/ ssusb_redriver;
+	qcom,wcd_usbss = <&wcd_usbss>;
+};
+
+/*
+&wlan_peach {
+	/delete-property/ nvmem-cells;
+	/delete-property/ nvmem-cell-names;
+	/delete-property/ wcal-pbs-supply;
+};
+*/
+
+&pmic_glink_adc {
+	smb1396_1_iin {
+		status = "disabled";
+	};
+
+	smb1396_1_ichg {
+		status = "disabled";
+	};
+
+	smb1396_1_die_temp {
+		status = "disabled";
+	};
+
+	smb1396_2_iin {
+		status = "disabled";
+	};
+
+	smb1396_2_ichg {
+		status = "disabled";
+	};
+
+	smb1396_2_die_temp {
+		status = "disabled";
+	};
+
+	smb1501_1_iin {
+		reg = <0x1066801>;
+		label = "smb1501_1_iin";
+	};
+
+	smb1501_1_ichg {
+		reg = <0x1066802>;
+		label = "smb1501_1_ichg";
+	};
+
+	smb1501_1_die_temp {
+		reg = <0x1066803>;
+		label = "smb1501_1_die_temp";
+	};
+
+	smb1501_2_iin {
+		reg = <0x1066901>;
+		label = "smb1501_2_iin";
+	};
+
+	smb1501_2_ichg {
+		reg = <0x1066902>;
+		label = "smb1501_2_ichg";
+	};
+
+	smb1501_2_die_temp {
+		reg = <0x1066903>;
+		label = "smb1501_2_die_temp";
+	};
+};
+
+&pmic_glink_debug {
+	i2c@106 {
+		qcom,smb1396@34 {
+			status = "disabled";
+		};
+
+		qcom,smb1396@35 {
+			status = "disabled";
+		};
+
+		qcom,smb1501@68 {
+			compatible = "qcom,i2c-pmic";
+			reg = <0x68>;
+			qcom,can-sleep;
+		};
+
+		qcom,smb1501@69 {
+			compatible = "qcom,i2c-pmic";
+			reg = <0x69>;
+			qcom,can-sleep;
+		};
+	};
+
+	spmi@200 {
+		status = "disabled";
+	};
+};
+
+&socd_trip {
+	temperature = <95>;
+};
+
+&joystick {
+	moorechip,stick-left-x-min = <(-1200)>;
+	moorechip,stick-left-x-max = <1200>;
+	moorechip,stick-left-x-center = <0>;
+	moorechip,stick-left-y-min = <(-1200)>;
+	moorechip,stick-left-y-max = <1200>;
+	moorechip,stick-left-y-center = <0>;
+	moorechip,stick-right-x-min = <(-1200)>;
+	moorechip,stick-right-x-max = <1200>;
+	moorechip,stick-right-x-center = <0>;
+	moorechip,stick-right-y-min = <(-1200)>;
+	moorechip,stick-right-y-max = <1200>;
+	moorechip,stick-right-y-center = <0>;
+	moorechip,trigger-left-min = <(-1200)>;
+	moorechip,trigger-left-max = <1200>;
+	moorechip,trigger-right-min = <(-1200)>;
+	moorechip,trigger-right-max = <1200>;
+};
