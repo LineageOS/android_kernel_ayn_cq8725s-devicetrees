@@ -41,3 +41,22 @@
 	/delete-property/ wcal-pbs-supply;
 };
 */
+
+&joystick {
+	moorechip,stick-left-x-min = <(-1200)>;
+	moorechip,stick-left-x-max = <1200>;
+	moorechip,stick-left-x-center = <0>;
+	moorechip,stick-left-y-min = <(-1200)>;
+	moorechip,stick-left-y-max = <1200>;
+	moorechip,stick-left-y-center = <0>;
+	moorechip,stick-right-x-min = <(-1200)>;
+	moorechip,stick-right-x-max = <1200>;
+	moorechip,stick-right-x-center = <0>;
+	moorechip,stick-right-y-min = <(-1200)>;
+	moorechip,stick-right-y-max = <1200>;
+	moorechip,stick-right-y-center = <0>;
+	moorechip,trigger-left-min = <(-1200)>;
+	moorechip,trigger-left-max = <1200>;
+	moorechip,trigger-right-min = <(-1200)>;
+	moorechip,trigger-right-max = <1200>;
+};
