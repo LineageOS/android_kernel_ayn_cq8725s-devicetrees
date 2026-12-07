@@ -41,3 +41,7 @@
 	/delete-property/ wcal-pbs-supply;
 };
 */
+
+&joystick {
+	moorechip,layout-nintendo;
+};

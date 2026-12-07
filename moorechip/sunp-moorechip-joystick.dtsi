@@ -360,8 +360,6 @@
 		vdd-supply = <&joystick_vdd_reg>;
 		levelshifter-supply = <&joystick_levelshifter_reg>;
 
-		moorechip,layout-nintendo;
-
 		pinctrl-names = "default";
 		pinctrl-0 = <&m0_key_default>, <&m1_key_default>;
 
