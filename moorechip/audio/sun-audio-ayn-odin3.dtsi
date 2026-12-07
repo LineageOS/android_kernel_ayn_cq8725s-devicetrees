@@ -61,9 +61,6 @@
 	qcom,wsa-max-devs = <0>;
 	qcom,sec-mi2s-gpios = <&fm_i2s1_gpios>;
 	qcom,sec-mi2s-rx-codecs = <&aw883xx_35>, <&aw883xx_34>;
-	qcom,msm-mbhc-usbc-audio-supported = <1>;
-	qcom,msm-mbhc-hphl-swh = <0>;
-	qcom,msm-mbhc-gnd-swh = <0>;
 	qcom,wcn-bt-ext = <1>;
 	qcom,wcd-disable-legacy-surge;
 	wcd939x-i2c-handle = <&wcd_usbss>;
