@@ -836,7 +836,7 @@
 		};
 	};
 
-	cdsp_pas: remoteproc-cdsp@32300000 {
+	cdsp_pas: cdsp_pas@32300000 {
 		compatible = "qcom,kera-cdsp-pas";
 		reg = <0x32300000 0x10000>;
 		status = "ok";
