@@ -43,6 +43,10 @@
 };
 */
 
+&wlan_peach {
+	bdf-names = "bdwlan.e1f";
+};
+
 &pmic_glink_adc {
 	smb1396_1_iin {
 		status = "disabled";
