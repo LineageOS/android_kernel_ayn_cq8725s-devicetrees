@@ -2911,7 +2911,7 @@
 		};
 	};
 
-	cdsp_pas: remoteproc-cdsp@32300000 {
+	cdsp_pas: hexagon-npu@32300000 {
 		compatible = "qcom,sun-cdsp-pas";
 		reg = <0x32300000 0x10000>;
 		status = "ok";
