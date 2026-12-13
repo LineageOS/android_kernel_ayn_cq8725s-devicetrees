@@ -42,6 +42,10 @@
 };
 */
 
+&wlan_peach {
+	bdf-names = "bdwlan.e1f";
+};
+
 &joystick {
 	moorechip,layout-nintendo;
 
